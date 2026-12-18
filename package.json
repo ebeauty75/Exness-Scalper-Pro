@@ -1,0 +1,15 @@
+{
+  "name": "exness-scalper-pro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "test": "node test/run.mjs && node test/tbs.mjs && node test/prob.mjs && node test/track.mjs && node test/analytics.mjs && node test/bot.mjs && node test/mtf.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4",
+    "jsdom": "^26"
+  },
+  "version": "2.0.0"
+}

@@ -1,0 +1,14 @@
+; exness-scalper-pro  -  preset for the H1 setup timeframe
+; trigger timeframe: M15   |   higher timeframes that vote: H4
+; MT5: EA Inputs tab -> Load -> pick this file.  Everything not listed keeps your own value.
+InpSetupTF=16385
+InpMtfBias=true
+InpMtfWeight=7
+InpMtfBlock=true
+InpFastTrigger=false
+InpPivotK=2
+InpHorizonBars=2
+InpCooldownMin=60
+InpScaleWaitSec=880
+InpEarlyConfirmBars=1
+InpSlPct=1.2

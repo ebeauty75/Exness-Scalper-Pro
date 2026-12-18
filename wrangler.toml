@@ -1,0 +1,55 @@
+name = "exness-scalper-pro"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+workers_dev = true
+preview_urls = true
+
+# একটাই Cron Trigger: প্রতি 5 মিনিটে। BTCUSDc 24/7, XAUUSDc কোডে শুধু Mon-Fri (UTC) চলে।
+[triggers]
+crons = ["*/3 * * * *"]   # v2: every 3 minutes = one M3 trigger decision (was */5)
+
+# Observability: Logs + Traces (Cloudflare Dashboard → Workers → Observability)
+[observability]
+enabled = true
+
+  [observability.logs]
+  enabled = true
+  invocation_logs = true
+  head_sampling_rate = 1
+
+  [observability.traces]
+  enabled = true
+  head_sampling_rate = 1
+
+  [observability.issues]
+    enabled = true
+
+[[kv_namespaces]]
+binding = "TV_KV"
+id = "31ba1895dc7e42f4ba7bac359dce97eb"
+
+[vars]
+BOT_NAME = "exness-scalper-pro"
+INTERVAL = "5min"
+MIN_CONF = "65"
+XAU_LOTS = "0.5"
+BTC_LOTS = "1"
+SL_PCT = "0.6"           # SL = entry এর 0.6%  (screenshot: 3662.30 -> 3640.33)
+TP_R = "1,2,3"           # TP1/TP2/TP3 = 1R / 2R / 3R
+PROB_MIN = "55"
+PREP_ALERTS = "0"
+PREP_MIN_PROB = "58"
+COOLDOWN_MIN = "10"      # একই দিকের signal এর মধ্যে ন্যূনতম বিরতি (v2: 30 → 10)
+FLIP_MIN = "5"            # v2: opposite-direction signal allowed after this many minutes (was 10)
+FAST_TRIGGER = "0"
+PIVOT_K = "2"            # v2: swing pivots confirm after 2 bars (was 3)
+MTF_WEIGHT = "7"         # v2: confidence points per aligned/opposing higher timeframe (M15, H1, H4)
+MTF_BLOCK = "majority"
+
+# Secrets (wrangler secret put ...):
+#   TELEGRAM_BOT_TOKEN   (Exness-Scalper Pro বটের token)
+#   TELEGRAM_CHAT_ID
+#   TWELVEDATA_API_KEY   (optional, XAU price; না থাকলে OKX XAUT ব্যবহার হবে)
+#   DASH_KEY             (optional, /preview endpoint এর password)
+#   EA_TOKEN             (EA → Worker /ingest এর shared secret; EA-র InpIngestToken / CODE_CF_SECRET হুবহু এটাই হবে)
